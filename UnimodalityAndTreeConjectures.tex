@@ -1,0 +1,1716 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+
+\usepackage{placeins}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Unif}{\mathrm{Unif}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\PiEven}{\Pi_{\mathrm{even}}}
+\newcommand{\bt}{\widetilde{U}}
+\newcommand{\SetPar}{\mathrm{SetPar}}
+
+\title[Unimodality and tree conjecture]{Unimodality and tree conjectures
+for the principal specializations of chromatic symmetric functions}
+
+\author[A. Abdoli Masinan]{Ali Abdoli Masinan}
+\address{Department of Mathematical Sciences, Sharif University of Technology, Tehran, Iran}
+\email{ali.abdoli01@sharif.edu}
+
+\author[F. Aliniaeifard]{Farid Aliniaeifard}
+\address{Research Center for Mathematics and Interdisciplinary Sciences, Shandong University \&
+Frontiers Science Center for Nonlinear Expectations, Ministry of Education,
+Qingdao, Shandong 266237, P.R. China}
+\email{farid@sdu.edu.cn}
+
+\author[A. Ataiy]{Ayda Ataiy}
+\address{Department of Mathematical Sciences, Sharif University of Technology, Tehran, Iran}
+\email{aida.ataei333@sharif.edu}
+
+\author[M. R. Rahmani]{Mohammad Reza Rahmani}
+\address{Department of Mathematical Sciences, Sharif University of Technology, Tehran, Iran}
+\email{mhreza.rahmani83@sharif.edu}
+
+\date{}
+\subjclass[2020]{Primary 05C15; Secondary 05C05, 05E05, 05A15}
+\keywords{Chromatic symmetric function, principal specialization,
+unimodality, tree, color-sum moment}
+\hypersetup{pdftitle={Unimodality and color-sum moments of chromatic principal specializations},
+pdfauthor={A. Abdoli Masinan, F. Aliniaeifard, A. Ataiy, M. R. Rahmani}}
+
+\begin{document}
+\begin{abstract}
+Let $X_G(k;q)=X_G(q,q^2,\ldots,q^k)$ enumerate proper colorings of a
+graph $G$ with colors in $[k]$ by their color sum. We conjecture that
+$X_G(n;q)$ is unimodal for every simple graph on $n$ vertices, with
+particular emphasis on trees. We prove that, for each $n$, unimodality
+holds for every $n$-vertex graph once the number of colors is sufficiently
+large. We also study the moments of the color-sum distribution and
+report computational verification of the Loehr--Warrington conjecture for trees with up to $26$ vertices
+and the unimodality conjecture for trees with up to $25$ vertices.
+We express all centered moments for arbitrary graphs using rational
+functions where,  for trees, these functions are the generating
+polynomials for unions of spanning subtrees. In particular, second
+moments with varying numbers of colors recover the distance polynomial
+of a tree. A root-of-unity evaluation of $X_T(n;q)$ recovers the number
+of leaves. These results provide structural evidence for the tree
+conjecture of Loehr and Warrington. We also propose a hypothesis that among trees of a fixed number of vertices, the variance of the coefficient list of $X_T(n;q)$ determines the tree, and we computationally verify it for trees with up to $24$ vertices.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+Let $G$ be a finite simple graph with $n\geq1$ vertices, and write
+$[k]=\{1,\ldots,k\}$. The chromatic polynomial $\chi_G(k)$ counts proper colorings of a graph
+$G$ with colors in $[k]$. If $G$ has $c$
+connected components, then
+\[
+\frac{\chi_G(k)}{k^c}
+=a_0k^{n-c}-a_1k^{n-c-1}+\cdots+(-1)^{n-c}a_{n-c},
+\qquad a_i>0.
+\]
+Read \cite{Read1968} conjectured in 1968 that the sequence 
+\[a_0,a_1,\dots, a_{n-c}\] is unimodal, that is, for some $m$, 
+\[a_0\leq a_1 \leq \cdots \leq a_m \geq \cdots \geq a_{n-c-1} \geq a_{n-c}.\]
+Hoggar \cite{Hoggar1974} conjectured that this sequence is log-concave,
+that is, $a_i^2\geq a_{i-1}a_{i+1}$ for $1\leq i\leq n-c-1$.
+Huh proved log-concavity in 2012 \cite{Huh2012}.
+
+Here we study a different coefficient sequence. For a positive integer
+$k$, the \emph{$q$-chromatic polynomial of $G$} is
+\[
+X_G(k;q)=\sum_s c_s q^s
+\]
+where \[
+c_s=\#\{\text{proper colorings of $G$ with colors in $[k]$
+and color sum $s$}\}.
+\]
+This is the finite principal specialization
+\[
+X_G(k;q)=X_G(q,q^2,\ldots,q^k)
+\]
+of Stanley's chromatic symmetric function \cite{Stanley1995} and the all-ones-weight
+case of the $q$-chromatic polynomial of Bajo, Beck, and
+Vindas-Mel\'endez \cite{BajoBeckVindasMelendez}. Loebl's earlier
+$q$-chromatic function \cite{Loebl2007} uses colors $0,\ldots,k-1$ and is the same as $X_G(k;q)/q^n$. We analyze the shape of the coefficients of $X_G(k;q)$ and the tree invariants derived from it.
+
+\subsection{The unimodality conjecture}
+
+We first study the case when the number of available colors is equal to the number of vertices of the graph. We propose the following conjecture.
+
+\begin{conjecture}\label{con:tree-unimodality}
+For every tree $T$ on $n$ vertices, $X_T(n;q)$ is unimodal.
+\end{conjecture}
+
+We also extend the above conjecture to all simple graphs.
+\begin{conjecture}\label{con:graph-unimodality}
+For every finite simple graph $G$ on $n$ vertices, $X_G(n;q)$ is unimodal.
+\end{conjecture}
+
+To the best of our knowledge, these two conjectures have not previously
+been formulated. They concern the coefficients in the color-sum variable
+$q$ at the fixed choice $k=n$. They are distinct from the
+Read--Hoggar conjectures on the absolute coefficients of the ordinary
+chromatic polynomial as a polynomial in $k$
+\cite{Read1968,Hoggar1974}, proved by Huh \cite{Huh2012}.
+The specialization $X_G(k;1)=\chi_G(k)$ does not identify these
+coefficient sequences. They are also distinct from unimodality
+conjectures presented in the study of the chromatic
+quasisymmetric functions \cite{ShareshianWachs2016}.
+
+We establish two forms of theoretical evidence. For a graph with
+Schur-positive chromatic symmetric function, $X_G(k;q)$ is unimodal
+for every $k$ (Corollary~\ref{thm:schur-unimodality}). This is a
+classical consequence of Schur-specialization unimodality
+\cite{Stanley1985,GoodmanOHaraStanton1992}. Our general result, Theorem~\ref{thm:eventual-unimodality}, states that for each $n$ there exists $k_0(n)$ such that
+\[
+X_G(k;q)\text{ is unimodal for every }|V(G)|=n
+\text{ and every }k\geq k_0(n).
+\]
+ 
+
+This eventual theorem does not settle Conjecture~\ref{con:graph-unimodality}.
+Indeed, the stronger assertion that $X_G(k;q)$ is unimodal for every
+$k\geq n$ is false because for the claw on four vertices and $k=5$, the
+three central coefficients are $50,48,50$
+(Example~\ref{ex:claw-five}). There are also graphs for which the sequence is not log-concave 
+(Example~\ref{ex:path-log-concavity}). These examples make the
+choice $k=n$  
+essential to the proposed conjectures.
+
+\subsection{Statistical analysis of \texorpdfstring{$X_G(k;q)$}{XG(k;q)} and the tree conjecture}
+Stanley asked whether the chromatic symmetric function distinguishes
+trees. Loehr and Warrington proposed that the principal 
+specialization of Stanley's chromatic symmetric function suffices \cite[Conjecture~21]{LoehrWarrington2024}.
+For trees $T,T'$ on $n$ vertices, their conjecture is  equivalent to the following statement,
+\[
+X_T(n;q)=X_{T'}(n;q)\quad\Longleftrightarrow\quad T\cong T'.
+\]
+Bajo, Beck, and Vindas-Mel\'endez
+\cite{BajoBeckVindasMelendez} proposed a different strengthening
+using the stable principal specialization. More recently, Bingham
+et al.\ \cite{BinghamEtAl2026} studied finite specializations of
+a refinement that also records the number of colors used, obtaining
+reconstruction results for certain caterpillar families.
+We study the moments of the color-sum distribution and show that they provide local and global information about the graph.  
+
+
+ 
+A probability space is a triple $(\Omega,\mathcal{F},\mathbb{P})$, where
+\begin{enumerate}
+\item $\Omega$ is a nonempty set called the sample space,
+\item $\mathcal{F}$ is a $\sigma$-algebra on $\Omega$,
+\item $\mathbb{P}:\mathcal{F}\rightarrow[0,1]$ satisfies
+$\mathbb{P}(\Omega)=1$ and, for every sequence of pairwise disjoint
+$A_i\in\mathcal{F}$,
+\[
+\mathbb{P}\left(\bigcup_iA_i\right)=\sum_i\mathbb{P}(A_i).
+\]
+\end{enumerate}
+
+Let $T$ be a tree on $n\geq2$ vertices and let $k\geq2$ be an integer.
+Let our sample space be the set
+of all proper colorings of $T$ with $k$ colors. That is,
+\[
+\Omega=\mathcal{C}_k(T)=\{\kappa:V(T)\rightarrow[k]:
+\kappa(v)\neq\kappa(w)\text{ for }vw\in E(T)\}.
+\]
+The number of proper colorings of a tree $T$ with $k$ colors is
+$|\Omega|=k(k-1)^{n-1}$. Let $\mathcal{F}=2^\Omega$, and equip
+$\Omega$ with the uniform probability measure,
+\[
+\mathbb{P}(\{\kappa\})=\frac{1}{k(k-1)^{n-1}}.
+\]
+
+Now define the random variable
+\[
+S_{(T,k)}:\Omega\rightarrow\{n,n+1,\ldots,nk\}\] given by
+\[
+\qquad S_{(T,k)}(\kappa)=\sum_{v\in V(T)}\kappa(v).
+\]
+Then the probability of a uniformly random proper coloring has color sum $s$ is  
+\begin{equation}\label{eq:color-sum-law}
+\mathbb{P}(S_{(T,k)}=s)=\frac{[q^s]X_T(k;q)}{k(k-1)^{n-1}}.
+\end{equation}
+Therefore, the probability distribution of $S_{(T,k)}$ and
+$X_T(k;q)$ completely determine each other. 
+
+For a random variable $S$ and a nonnegative integer $r$, the \emph{$r$th moment} is $\E[S^k]$. 
+We now investigate how much
+information about the tree $T$ can be recovered from statistics of
+$S_{(T,k)}$, especially from the {moments},
+\[
+Y_{(T,k)}=S_{(T,k)}-\mu_k,\qquad \mu_k=\frac{n(k+1)}2.
+\]
+For $r=1,2,\ldots$, these are
+\[
+\begin{aligned}
+\mathbb{E}(Y_{(T,k)}^r)
+&=\sum_{\kappa\in\mathcal{C}_k(T)}
+\mathbb{P}(\{\kappa\})\bigl(Y_{(T,k)}(\kappa)\bigr)^r\\
+&=\frac{1}{k(k-1)^{n-1}}
+\sum_{\kappa\in\mathcal{C}_k(T)}\bigl(Y_{(T,k)}(\kappa)\bigr)^r.
+\end{aligned}
+\]
+The moments completely determine the distribution of $S_{(T,k)}$, and
+hence $X_T(k;q)$. At $k=n$, we write
+\[
+S_T=S_{(T,n)},\qquad Y_T=Y_{(T,n)},\qquad
+\mu=\mu_n=\frac{n(n+1)}2.
+\]
+
+For an ordered tuple $(v_1,\ldots,v_r)\in V(T)^r$, let
+$H(v_1,\ldots,v_r)\subseteq E(T)$ be the edge set of the minimal subtree
+spanning $\{v_1,\ldots,v_r\}$ (repeats are allowed and a single distinct
+vertex $v$ gives $H(v)=\emptyset$). For a composition
+$\alpha=(\alpha_1,\ldots,\alpha_l)\vDash r$, put
+$b_0=0$ and $b_i=\alpha_1+\cdots+\alpha_i$, and define
+\begin{equation}\label{eq:D}
+D_\alpha(z)=\sum_{(v_1,\ldots,v_r)\in V(T)^r}
+z^{\left|\bigcup_{i=1}^l
+H(v_{b_{i-1}+1},\ldots,v_{b_i})\right|}.
+\end{equation}
+We often use the notation $D_{r_1, \ldots, r_l}$  to represent $D_{(r_1, \ldots, r_l)}$.
+An edge belonging to several of the indicated subtrees is counted
+only once. Permuting the parts of $\alpha$ does not change $D_\alpha$.
+Let
+\begin{equation}\label{eq:cgf-k}
+\log\!\left(\frac{\sinh(kx/2)}{k\sinh(x/2)}\right)
+=\sum_{j\geq1}\gamma_j(k)\frac{x^j}{j!},
+\end{equation}
+where the value at $x=0$ is interpreted by continuity. We have
+$\gamma_j(k)=0$ for odd $j$. The first even ones are
+\[
+\gamma_2(k)=\frac{k^2-1}{12},\qquad
+\gamma_4(k)=-\frac{k^4-1}{120},\qquad
+\gamma_6(k)=\frac{k^6-1}{252}.
+\]
+For a composition $\alpha=(\alpha_1,\ldots,\alpha_l)$, let
+$\gamma_\alpha(k)=\prod_{i=1}^{l}\gamma_{\alpha_i}(k)$.
+For a set partition $\pi$ of $[r]$, let $\lambda(\pi)$ be the integer
+partition obtained from its block sizes, and let $\PiEven(r)$ be the
+set of set partitions of $[r]$ whose blocks all have even size.
+
+The definition of $D_\alpha(z)$ extends to every finite simple graph
+by the connected-component formula in \eqref{eq:graph-D}. The resulting
+function is in general rational; for trees it is exactly the polynomial
+in \eqref{eq:D}. For a graph $G$ with $n$ vertices, we show in  Theorem~\ref{thm:moments} that
+whenever $k\geq2$ and $\chi_G(k)>0$, for every $r\geq1$,
+\begin{equation}\label{eq:main-k}
+\E\!\left(Y_{(G,k)}^r\right)
+=\sum_{\pi\in\PiEven(r)}
+\gamma_{\lambda(\pi)}(k)D_{\lambda(\pi)}(t_k),
+\qquad t_k=-\frac1{k-1}.
+\end{equation}
+Here $D_\alpha$ is associated with $G$, and an empty sum is zero.
+In particular, every odd centered moment vanishes, that is 
+\[\E(Y_{(G,k)}^r)=0 ~\text{when $r$ is odd}.\]
+
+For the distance polynomial
+\[
+D(z)=\sum_{\{v,w\}\subseteq V(T),\,v\neq w}z^{d(v,w)},
+\]
+where pairs are unordered, in Corollary~\ref{cor:second-moment} we give
+\begin{equation}\label{eq:intro-variance}
+\Var(S_T)=\frac{n^2-1}{12}
+\left(n+2D\left(-\frac1{n-1}\right)\right).
+\end{equation}
+A single second moment need not determine $D$.
+Example~\ref{ex:second-moment-collision} gives two trees with
+different distance polynomials and equal second moments.
+However, the second moments of $S_{(T,k)}$, the color sum with $k$
+available colors, recover the entire distance polynomial as $k$
+varies. In Section ~\ref{sec:second-moments}, we demonstrate that for $n \geq 3$, any $n-2$ distinct choices of $k \geq 2$ are sufficient.
+
+Higher moments involve unions of the minimal subtrees joining
+specified groups of vertices, as in \eqref{eq:D}. With $t=-1/(n-1)$
+and $\gamma_j=\gamma_j(n)$, the first two higher identities are
+\[
+\begin{aligned}
+\mathbb E(Y_T^4)
+&=\gamma_4D_4(t)+3\gamma_2^2D_{2,2}(t),\\
+\mathbb E(Y_T^6)
+&=\gamma_6D_6(t)+15\gamma_2\gamma_4D_{4,2}(t)
+  +15\gamma_2^3D_{2,2,2}(t).
+\end{aligned}
+\]
+Both follow from Theorem~\ref{thm:moments}; the sixth-moment case is
+stated in Corollary~\ref{cor:sixth-moment}. 
+Example~\ref{ex:fourth-moment-information} shows that the fourth
+moment distinguishes two trees with the same entire distance
+polynomial. Thus the higher-moment approach can detect structural
+information not encoded by pairwise distance counts.
+
+In Section~\ref{sec:moment-determination},  we show that finitely
+many even centered moments determine $X_T(n;q)$.
+This gives a moment formulation equivalent to the
+Loehr--Warrington conjecture.
+Martin, Morin, and Wagner 
+\cite{MartinMorinWagner2008} showed that the chromatic symmetric function of a tree determines  the \emph{subtree polynomial} \emph{subtree polynomial},
+ \[
+ \mathbf{S}_T=\sum q^{\#H}r^{\#L(H)}
+ \] where the sum runs over all subtrees $H$ of $T$. They also showed that the chromatic symmetric function of a tree is strictly stronger invariant than the subtree polynomial. Here we study the collection of momemnts of $Y_T$. Since this collection is equivalent to $X_T(n;q)$, if the Loher--Warrington conjecture holds, these moements give a collection of invariants that is as strong as the chromatic symmetric functions of trees. 
+We are not aware of previous statements of these explicit moment
+identities in this setting. 
+
+\subsection{Computation for trees with up to 26 vertices}
+In the last Section we present our computations on trees with up to
+$26$ vertices. We report computational verification of the Loehr--Warrington conjecture for trees with up to $26$ vertices
+and the unimodality conjecture for trees with up to $25$ vertices. We also propose the following.
+\begin{hypothesis}\footnote{According to the Oxford English Dictionary, a hypothesis is “an idea or explanation of something that is based on a few known facts but that has not yet been proved to be true or correct.” We use the term hypothesis for this statement because we have verified its correctness only for trees with up to 24 vertices, and we do not yet understand why it should be true. }
+    Let $T$ be a tree with $n$ vertices and let $X_T(n;q)=\sum_{s=0}^{d}c_sq^s$, where $d=\deg X_T(n;q)$. The variance of the coefficient list $(c_0,\dots,c_d)$ uniquely determines $T$.
+\end{hypothesis}
+In the this hypothesis, the variance  of the coefficient list$(c_0,\dots,c_d)$  is different from $\Var(S_T)$.\\
+
+In Section~\ref{sec:tree-moments}, we show that the number of leaves of a tree can be recovered from $X_T(n;q)$. We also give a combinatorial formula for  the moments
+of $Y_T$ for all graphs, and discuss how moments can determine 
+$X_{T}(n;q)$. 
+In Section~\ref{sec:unimodality} we prove that if the number of colors $k$ is large enough, then $X_{T}(k;q)$ is unimodal. In Section~\ref{sec:computations} we present 
+our computations on trees with up to $26$ vertices.
+
+\section{Structural information from color-sum moments}\label{sec:tree-moments}
+\subsection{Finite specialization and leaf recovery}
+
+Loehr and Warrington formulated a strengthening of
+Stanley's tree-distinguishing question, whose diagonal case is the following
+\cite[Conjecture~21]{LoehrWarrington2024}.
+\begin{conjecture}[Loehr--Warrington]\label{con:LW}
+For trees $T$ and $T'$ on $n$ vertices,
+\[
+X_T(n;q)=X_{T'}(n;q)\quad\Longleftrightarrow\quad T\cong T'.
+\]
+\end{conjecture}
+Their specialization uses the colors $0,1,\ldots,n-1$, and the two
+conventions are related by
+\[
+X_T(n;q)=q^nX_T(1,q,\ldots,q^{n-1}).
+\]
+They verified this conjecture for trees with up to $17$ vertices.
+
+Bajo, Beck, and Vindas-Mel\'endez proposed another strengthening of
+Stanley's conjecture \cite[Conjecture~1]{BajoBeckVindasMelendez}.
+Let $[k]_q=(1-q^k)/(1-q)$, and let
+$\widetilde\chi_T(q,x)\in\mathbb{Q}(q)[x]$ be the polynomial satisfying
+\[
+\widetilde\chi_T(q,[k]_q)=X_T(k;q).
+\]
+They conjectured that its leading coefficient, $[x^n]\widetilde\chi_T(q,x)$,
+distinguishes trees. Equivalently, the stable principal specialization
+$X_T(q,q^2,q^3,\ldots)$ distinguishes trees. They also verified their
+conjecture for trees with up to $17$ vertices.
+
+The number of leaves is already determined by the full chromatic
+symmetric function: it is encoded in the coefficient of $p_{(n-1,1)}$;
+see \cite[Proposition~2(v)]{MartinMorinWagner2008}. We show that this
+information survives in the single finite specialization $X_T(n;q)$.
+
+\begin{theorem}\label{thm:leaves}
+Let $T$ be a tree with $n\geq3$ vertices, and let $\ell(T)$ be its number
+of leaves. If $\zeta$ is a primitive $(n-1)$st root of unity, then
+\[
+X_T(n;\zeta)=(-1)^{n-2}(n-1)\zeta\ell(T).
+\]
+In particular, $X_T(n;q)$ determines the number of leaves of $T$.
+\end{theorem}
+
+\begin{proof}
+For $A\subseteq E(T)$, let $\mathcal{C}(A)$ be the set of vertex sets of
+the connected components of $(V(T),A)$. Stanley's power-sum expansion
+\cite[Theorem~2.5]{Stanley1995}, or equivalently inclusion--exclusion, gives
+\begin{equation}\label{eq:forest-expansion}
+X_T(n;q)=\sum_{A\subseteq E(T)}(-1)^{|A|}
+\prod_{C\in\mathcal{C}(A)}\left(\sum_{j=1}^nq^{j|C|}\right).
+\end{equation}
+Indeed, the term indexed by $A$ counts colorings in which the endpoints
+of every edge in $A$ have the same color.
+
+For $1\leq s\leq n$, we have
+\[
+\sum_{j=1}^n\zeta^{js}=
+\begin{cases}
+n,&s=n-1,\\
+\zeta^s,&s\neq n-1.
+\end{cases}
+\]
+If every factor in \eqref{eq:forest-expansion} were $\zeta^{|C|}$, the
+sum would be
+\[
+\zeta^n\sum_{A\subseteq E(T)}(-1)^{|A|}
+=\zeta(1-1)^{n-1}=0.
+\]
+The exceptions are precisely the subsets $A$ whose components have sizes
+$n-1$ and $1$. Each such subset is obtained by deleting the edge incident
+to a leaf, so there are $\ell(T)$ of them. For each of these subsets,
+$|A|=n-2$, and the product is $n\zeta$ instead of $\zeta$. Therefore
+\[
+X_T(n;\zeta)=(-1)^{n-2}(n\zeta-\zeta)\ell(T),
+\]
+as required.
+\end{proof}
+
+For $n=2$, the tree has two leaves. For $n=1$, it has no leaves if a leaf
+is defined to have degree one. Thus these cases are also determined.
+
+\subsection{A moment formula for all graphs}\label{sec:graph-moments}
+
+Let $G$ be a finite simple graph on $n\geq1$ vertices. For an integer
+$k\geq2$ with $\chi_G(k)>0$, let $\mathcal C_k(G)$ be its set of proper
+$k$-colorings, with the uniform probability measure. Define
+\[
+S_{(G,k)}(\kappa)=\sum_{v\in V(G)}\kappa(v),\qquad
+\mu_k=\frac{n(k+1)}2,\qquad Y_{(G,k)}=S_{(G,k)}-\mu_k.
+\]
+Color permutations show that each vertex color is uniform on $[k]$,
+so $\mathbb E(S_{(G,k)})=\mu_k$. Moreover,
+\begin{equation}\label{eq:graph-color-sum-law}
+\mathbb P(S_{(G,k)}=s)=\frac{[q^s]X_G(k;q)}{\chi_G(k)}.
+\end{equation}
+The condition $\chi_G(k)>0$ is necessary to define this probability
+space. For a tree with at least two vertices, every $k\geq2$ is allowed.
+
+We extend the notation $D_\alpha(z)$ from the introduction to arbitrary
+graphs. For $A\subseteq E(G)$, let $\mathcal C(A)$ be the set of vertex
+sets of the connected components of $(V(G),A)$, and put
+\[
+c(A)=|\mathcal C(A)|,\qquad c_G=c(E(G)),\qquad
+p_j(A)=\sum_{C\in\mathcal C(A)}|C|^j.
+\]
+Define the polynomial weights
+\begin{equation}\label{eq:graph-weights}
+w_A(z)=(-1)^{|A|-n+c(A)}z^{n-c(A)}(1-z)^{c(A)-c_G},
+\qquad R_G(z)=\sum_{A\subseteq E(G)}w_A(z).
+\end{equation}
+All exponents in these weights are nonnegative: $n-c(A)$ is the rank
+of the spanning subgraph, $|A|-n+c(A)$ is its cycle rank, and
+$c(A)\geq c_G$. For $\alpha=(\alpha_1,\ldots,\alpha_l)\vDash r$, set
+\begin{equation}\label{eq:graph-D}
+D_\alpha(z)=\frac{1}{R_G(z)}
+\sum_{A\subseteq E(G)}w_A(z)\prod_{i=1}^l p_{\alpha_i}(A).
+\end{equation}
+We write $D_\alpha^G$ when the graph needs to be specified. The function
+depends only on the multiset of parts of $\alpha$. Also $R_G(0)=1$,
+because only $A=\emptyset$ contributes at zero, so \eqref{eq:graph-D}
+defines a rational function. These are signed component sums, not
+probability averages.
+
+For $t_k=-1/(k-1)$, the weights satisfy
+\begin{equation}\label{eq:weights-at-t}
+w_A(t_k)=
+\frac{(-1)^{|A|}k^{c(A)}}{k^{c_G}(k-1)^{n-c_G}},
+\qquad
+R_G(t_k)=\frac{\chi_G(k)}{k^{c_G}(k-1)^{n-c_G}}.
+\end{equation}
+The second identity follows from the usual inclusion--exclusion
+formula for $\chi_G(k)$. In particular, $R_G(t_k)\neq0$ for every
+admissible number of colors. Equivalently,
+\begin{equation}\label{eq:component-D-at-t}
+D_\alpha(t_k)=\frac{1}{\chi_G(k)}
+\sum_{A\subseteq E(G)}(-1)^{|A|}k^{c(A)}
+\prod_{i=1}^l p_{\alpha_i}(A).
+\end{equation}
+
+The definition comes from inclusion--exclusion over edge sets. Solving
+$z=-1/(k-1)$ for $k$ gives $h(z)=1-1/z$. Equivalently, as an identity
+of rational functions,
+\begin{equation}\label{eq:graph-D-rational}
+D_\alpha^G(z)=
+\frac{\displaystyle\sum_{A\subseteq E(G)}(-1)^{|A|}
+h(z)^{c(A)}\prod_{i=1}^l p_{\alpha_i}(A)}
+{\chi_G(h(z))},\qquad h(z)=1-\frac1z.
+\end{equation}
+Indeed, multiplying the numerator and denominator by the common
+factor $(-1)^nz^n/(1-z)^{c_G}$ gives the polynomial weights in
+\eqref{eq:graph-weights}. The denominator is the chromatic-polynomial
+normalization, and the numerator is the corresponding signed sum
+of component-constraint counts for the groups of tuple entries. The polynomial-weight definition
+\eqref{eq:graph-D} also defines $D_\alpha$ at $z=0$, where
+\eqref{eq:graph-D-rational} is read after cancellation. Since
+$h(t_k)=k$, it gives exactly \eqref{eq:component-D-at-t}.
+
+The next theorem is the moment formula announced in the introduction.
+Its tree specialization identifies the functions in \eqref{eq:graph-D}
+with the original spanning-subtree polynomials in \eqref{eq:D}.
+
+\begin{theorem}[Color-sum moments]\label{thm:moments}
+Let $G$ be a finite simple graph on $n\geq1$ vertices, and let $k\geq2$
+be an integer such that $\chi_G(k)>0$. For every integer $r\geq1$,
+\begin{equation}\label{eq:all-moments}
+\mathbb E\!\left(Y_{(G,k)}^r\right)
+=\sum_{\pi\in\PiEven(r)}
+\gamma_{\lambda(\pi)}(k)D_{\lambda(\pi)}(t_k),
+\qquad t_k=-\frac1{k-1},
+\end{equation}
+where $\gamma_j(k)$ is defined by \eqref{eq:cgf-k} and $D_\alpha$ by
+\eqref{eq:graph-D}. For odd $r$, the sum is empty, so the centered
+moment is zero. If $G=T$ is a tree, then $D_\alpha(z)$ is precisely
+the polynomial defined in \eqref{eq:D}.
+\end{theorem}
+
+\begin{proof}
+We first prove the formula for every graph. For any function $f$ on
+all maps $V(G)\to[k]$, inclusion--exclusion gives
+\begin{equation}\label{eq:weighted-inclusion-exclusion}
+\sum_{\kappa\in\mathcal C_k(G)}f(\kappa)
+=\sum_{A\subseteq E(G)}(-1)^{|A|}
+\sum_{\substack{\kappa:V(G)\to[k]\\
+\kappa\text{ constant on each }C\in\mathcal C(A)}}f(\kappa).
+\end{equation}
+Indeed, expand
+$\prod_{uv\in E(G)}(1-\boldsymbol{1}_{\kappa(u)=\kappa(v)})$
+and sum over all maps $\kappa$. This is the weighted version of
+Stanley's component expansion \cite[Theorem~2.5]{Stanley1995}.
+
+For a fixed $A$, there are $k^{c(A)}$ component-constant colorings.
+Choose one uniformly; its component colors are independent and
+uniform on $[k]$. Let $U_C$ be its color on $C$, centered by
+subtracting $(k+1)/2$. Under this auxiliary measure the centered color
+sum is
+\[
+W_A=\sum_{C\in\mathcal C(A)}|C|U_C.
+\]
+The independence here concerns component-constant colorings; these
+colorings are not required to be proper between different components.
+Since
+\[
+\mathbb E(e^{xU_C})
+=\frac1k\sum_{a=1}^k e^{x(a-(k+1)/2)}
+=\frac{\sinh(kx/2)}{k\sinh(x/2)},
+\]
+independence and \eqref{eq:cgf-k} yield
+\begin{equation}\label{eq:component-cgf}
+\log\mathbb E(e^{xW_A})
+=\sum_{j\geq1}\gamma_j(k)p_j(A)\frac{x^j}{j!}.
+\end{equation}
+Exponentiating and taking $r!$ times the coefficient of $x^r$ gives
+the moment--cumulant formula \cite{Speed1983}:
+\[
+\mathbb E(W_A^r)
+=\sum_{\pi\in\PiEven(r)}
+\gamma_{\lambda(\pi)}(k)
+\prod_{B\in\pi}p_{|B|}(A).
+\]
+Only even blocks contribute because the odd cumulants vanish.
+Apply \eqref{eq:weighted-inclusion-exclusion} to
+$f(\kappa)=(\sum_v\kappa(v)-\mu_k)^r$ and divide by $\chi_G(k)$.
+The result is
+\[
+\mathbb E(Y_{(G,k)}^r)
+=\frac1{\chi_G(k)}\sum_{A\subseteq E(G)}
+(-1)^{|A|}k^{c(A)}\mathbb E(W_A^r).
+\]
+Substituting the moment--cumulant expansion and using
+\eqref{eq:component-D-at-t} proves \eqref{eq:all-moments}.
+
+It remains to identify $D_\alpha$ for a tree. In this case
+$c_G=1$ and $c(A)=n-|A|$, so
+\[
+w_A(z)=z^{|A|}(1-z)^{n-1-|A|},\qquad
+R_T(z)=(z+(1-z))^{n-1}=1.
+\]
+For any fixed $F\subseteq E(T)$, the binomial theorem gives
+\begin{equation}\label{eq:forced-edges}
+\sum_{A\supseteq F}w_A(z)
+=z^{|F|}(z+(1-z))^{n-1-|F|}=z^{|F|}.
+\end{equation}
+For $\alpha=(\alpha_1,\ldots,\alpha_l)\vDash r$, the product
+$\prod_i p_{\alpha_i}(A)$ counts ordered tuples
+$(v_1,\ldots,v_r)$ such that the entries in each consecutive group
+$v_{b_{i-1}+1},\ldots,v_{b_i}$ lie in one component of $(V(T),A)$.
+The component assigned to one group may coincide with that assigned
+to another. Because paths in a tree are unique, this condition is
+equivalent to $A$ containing
+\[
+F=\bigcup_{i=1}^l H(v_{b_{i-1}+1},\ldots,v_{b_i}).
+\]
+Interchange the sums over $A$ and tuples in \eqref{eq:graph-D}, then
+apply \eqref{eq:forced-edges}. Each tuple contributes $z^{|F|}$,
+which is exactly \eqref{eq:D}.
+\end{proof}
+
+For general graphs, $D_\alpha(z)$ need not be a polynomial. Some
+choices of $G$ and $\alpha$ still give polynomials after cancellation,
+but a polynomial extension cannot work uniformly for all graphs. For example,
+listing the edge subsets of the four-cycle gives
+\[
+\begin{aligned}
+R_{C_4}(z)
+&=(1-z)^3+4z(1-z)^2+6z^2(1-z)+3z^3
+ =1+z+z^2,\\
+R_{C_4}(z)D_2^{C_4}(z)
+&=4(1-z)^3+24z(1-z)^2+56z^2(1-z)+48z^3\\
+&=4(z+1)(3z^2+2z+1).
+\end{aligned}
+\]
+Thus
+\begin{equation}\label{eq:cycle-D}
+D_2^{C_4}(z)=\frac{4(z+1)(3z^2+2z+1)}{z^2+z+1},
+\end{equation}
+which is not a polynomial: division of its numerator by $z^2+z+1$
+leaves the nonzero remainder $-4(2z+1)$. There cannot be a polynomial
+replacement having the same values at all admissible $t_k$. Such a
+polynomial $P(z)$ would satisfy
+\[
+(z^2+z+1)P(z)-4(z+1)(3z^2+2z+1)=0
+\]
+at infinitely many distinct points, forcing a polynomial identity and
+contradicting the nonzero remainder. In particular, replacing the tree subtrees in \eqref{eq:D}
+by shortest paths in a general graph does not give the theorem.
+
+\subsection{Second moments and distances}\label{sec:second-moments}
+
+The second-moment identity is the case $r=2$ of
+Theorem~\ref{thm:moments}.
+
+\begin{corollary}[Second moment]\label{cor:second-moment}
+With the hypotheses and notation of Theorem~\ref{thm:moments},
+\[
+\Var(S_{(G,k)})=\mathbb E(Y_{(G,k)}^2)
+=\frac{k^2-1}{12}D_2(t_k),
+\qquad
+\mathbb E(S_{(G,k)}^2)=\mu_k^2+\frac{k^2-1}{12}D_2(t_k).
+\]
+For a tree $T$ on $n\geq2$ vertices, let
+\[
+D(z)=\sum_{\{v,w\}\subseteq V(T),\,v\neq w}z^{d(v,w)}.
+\]
+Then $D_2(z)=n+2D(z)$, and hence
+\begin{equation}\label{eq:tree-variance-k}
+\Var(S_{(T,k)})=\frac{k^2-1}{12}
+\left(n+2D\left(-\frac1{k-1}\right)\right).
+\end{equation}
+In particular, for $k=n$ this is \eqref{eq:intro-variance}.
+\end{corollary}
+
+\begin{proof}
+The only partition of $[2]$ into even blocks is $\{\{1,2\}\}$.
+Equation~\eqref{eq:all-moments} therefore gives
+$\mathbb E(Y_{(G,k)}^2)=\gamma_2(k)D_2(t_k)$, and centering gives the raw
+second moment. For a tree, each repeated pair contributes $1$ to
+$D_2(z)$, and the two orderings of each distinct pair contribute
+$2z^{d(v,w)}$. Thus $D_2(z)=n+2D(z)$.
+\end{proof}
+
+For comparison, \eqref{eq:cycle-D} gives $D_2^{C_4}(-1/2)=2$, so
+$\Var(S_{C_4}(3))=4/3$. The graph-distance polynomial of $C_4$ is
+$4z+2z^2$; substituting it into the tree expression would instead
+give $2/3$. This illustrates why the component definition is needed.
+
+The second moment of $S_T$ determines $D(-1/(n-1))$, but a single
+value need not determine the entire distance polynomial.
+
+\begin{example}\label{ex:second-moment-collision}
+Let $T$ and $T'$ have vertex set $\{0,1,\ldots,9\}$ and edge sets
+\[
+\begin{aligned}
+E(T)&=\{01,02,03,04,05,06,17,28,39\},\\
+E(T')&=\{01,02,03,04,05,16,67,68,69\},
+\end{aligned}
+\]
+where $ij$ denotes the edge $\{i,j\}$. Their distance polynomials are
+\[
+\begin{aligned}
+D_T(z)&=9z+18z^2+15z^3+3z^4,\\
+D_{T'}(z)&=9z+17z^2+7z^3+12z^4.
+\end{aligned}
+\]
+Since
+\[
+D_T(z)-D_{T'}(z)=z^2(1-z)(1+9z),
+\]
+their second moments for $10$ colors are equal, although their distance
+polynomials are different.
+\end{example}
+
+If the number of colors varies, the second moments do recover $D$.
+Indeed, write $D(z)=\sum_{j=1}^{n-1}d_jz^j$, where $d_j$ is the number
+of unordered pairs at distance $j$. Each second moment, after
+subtracting the known value $\mu_k^2$, gives one value of $D(t_k)$
+by \eqref{eq:tree-variance-k}. Since $d_1=n-1$, the polynomial
+\[
+\frac{D(z)-(n-1)z}{z^2}
+\]
+has degree at most $n-3$ for $n\geq3$. Its values at any $n-2$
+distinct points $t_k$ therefore determine it by interpolation.
+Consequently, the second moments at any $n-2$ distinct integers
+$k\geq2$ recover $D(z)$, and hence the diameter $\deg D$ and the sum
+$D'(1)$ of all pairwise distances. For $n=2$, $D(z)=z$ is already
+known. Recovery of the path sequence from the full chromatic
+symmetric function was proved in
+\cite[Corollary~5]{MartinMorinWagner2008}; here it follows from second
+moments with varying numbers of colors.
+
+\subsection{Fourth and sixth moments}\label{sec:higher-moments}
+
+For $r=4$, the even-block partitions of $[4]$ consist of one partition
+of type $(4)$ and three of type $(2,2)$. Thus
+Theorem~\ref{thm:moments} immediately gives, for every admissible
+$G$ and $k$,
+\begin{equation}\label{eq:fourth-moment}
+\mathbb E(Y_{(G,k)}^4)
+=\gamma_4(k)D_4(t_k)+3\gamma_2(k)^2D_{2,2}(t_k).
+\end{equation}
+The corresponding raw moment is
+\[
+\mathbb E(S_{(G,k)}^4)
+=\mu_k^4+6\mu_k^2\Var(S_{(G,k)})+\mathbb E(Y_{(G,k)}^4).
+\]
+For trees, $D_4$ counts ordered quadruples by the size of their
+spanning subtree, whereas $D_{2,2}$ counts them by the size of the
+union of the two indicated paths. Equation~\eqref{eq:fourth-moment}
+determines their displayed weighted combination, rather than the
+two values separately. It can nevertheless distinguish trees whose
+distance polynomials agree.
+
+\begin{example}\label{ex:fourth-moment-information}
+Let $T$ and $T'$ have vertex set $\{0,1,\ldots,8\}$ and edge sets
+\[
+\begin{aligned}
+E(T)&=\{01,02,03,04,05,16,27,38\},\\
+E(T')&=\{01,02,03,04,15,16,17,28\}.
+\end{aligned}
+\]
+They have five and six leaves, respectively, but the same distance
+polynomial:
+\[
+D_T(z)=D_{T'}(z)=8z+13z^2+12z^3+3z^4.
+\]
+Their color sums have the same variance, $25125/512$, whereas
+equation~\eqref{eq:fourth-moment} gives
+\[
+\mathbb{E}(Y_T^4)=\frac{226206747}{32768},\qquad
+\mathbb{E}(Y_{T'}^4)=\frac{28286829}{4096}.
+\]
+Thus their fourth moments distinguish them. This example concerns the
+variance of $S_T$, not the coefficient variance in
+Conjecture~\ref{con:coefficient-variance}.
+\end{example}
+
+The case $r=6$ gives the following corollary of the same theorem.
+
+\begin{corollary}[Sixth moment]\label{cor:sixth-moment}
+With the hypotheses and notation of Theorem~\ref{thm:moments},
+\begin{equation}\label{eq:sixth-moment}
+\begin{aligned}
+\mathbb E(Y_{(G,k)}^6)
+={}&\gamma_6(k)D_6(t_k)
++15\gamma_2(k)\gamma_4(k)D_{4,2}(t_k)\\
+&+15\gamma_2(k)^3D_{2,2,2}(t_k).
+\end{aligned}
+\end{equation}
+Equivalently,
+\[
+\begin{aligned}
+4032\mathbb E(Y_{(G,k)}^6)
+={}&16(k^6-1)D_6(t_k)\\
+&-42(k^2-1)(k^4-1)D_{4,2}(t_k)\\
+&+35(k^2-1)^3D_{2,2,2}(t_k).
+\end{aligned}
+\]
+The raw sixth moment is
+\[
+\mathbb E(S_{(G,k)}^6)=\mu_k^6+15\mu_k^4\Var(S_{(G,k)})
++15\mu_k^2\mathbb E(Y_{(G,k)}^4)+\mathbb E(Y_{(G,k)}^6).
+\]
+For a tree, the same identities use the polynomials in \eqref{eq:D};
+setting $k=n$ gives the formulas for $Y_T$ and $S_T$.
+\end{corollary}
+
+\begin{proof}
+The even-block partitions of $[6]$ have types $(6)$, $(4,2)$, and
+$(2,2,2)$. There are respectively $1$, $\binom62=15$, and
+$6!/(2!^3 3!)=15$ such partitions. Substitution into
+Theorem~\ref{thm:moments} proves \eqref{eq:sixth-moment}; inserting
+the values of $\gamma_2(k)$, $\gamma_4(k)$, and $\gamma_6(k)$ gives
+the next identity. Expand $(\mu_k+Y_{(G,k)})^6$ and use the vanishing
+of odd centered moments to obtain the raw-moment formula.
+\end{proof}
+
+For trees, $D_6$ records the spanning subtrees of ordered six-tuples,
+$D_{4,2}$ records the union of a subtree spanning four entries and a
+path joining the other two, and $D_{2,2,2}$ records the union of three
+paths. The sixth centered moment determines the displayed weighted
+combination, not each statistic separately.
+
+\subsection{Moment determination and tree distinction}
+\label{sec:moment-determination}
+
+We finish the moment discussion with the finite-support argument used
+in the introduction. For $S_T=S_T(n)$, all possible values lie in
+$\{n,n+1,\ldots,n^2\}$. For each $s$ in this set, let
+\[
+L_s(x)=\prod_{\substack{n\leq j\leq n^2\\j\neq s}}
+\frac{x-j}{s-j}.
+\]
+This polynomial has degree $n^2-n$ and satisfies $L_s(j)=1$ for $j=s$
+and $L_s(j)=0$ for the other values in the set. Therefore
+\[
+\mathbb P(S_T=s)=\mathbb E(L_s(S_T)).
+\]
+The raw moments through order $n^2-n$, together with the known zeroth
+moment $1$, determine every probability. Equation~\eqref{eq:color-sum-law}
+at $k=n$ then recovers every coefficient of $X_T(n;q)$.
+
+Since $\mu=n(n+1)/2$ is known and all odd centered moments vanish,
+the binomial identity
+\[
+\mathbb E(S_T^j)
+=\sum_{a=0}^j\binom ja\mu^{j-a}\mathbb E(Y_T^a)
+\]
+shows that only the even centered moments through order $n^2-n$ are
+needed. Consequently, Conjecture~\ref{con:LW} is equivalent to the
+assertion that this finite collection of even centered moments
+distinguishes trees of order $n$.
+For a general graph, moments similarly determine the normalized
+polynomial $X_G(k;q)/\chi_G(k)$; recovering $X_G(k;q)$ also requires
+the normalization $\chi_G(k)$.
+
+\section{The unimodality conjecture and evidence}\label{sec:unimodality}
+
+\subsection{The unimodality conjecture}
+
+Throughout this section, $G$ is a finite simple graph on $n\geq1$
+vertices, and $k$ is the number of available colors. We retain the notation
+\[
+X_G(k;q)=\sum_s c_s q^s
+=\sum_{\substack{\kappa:V(G)\to[k]\\\kappa\text{ proper}}}
+q^{\sum_{v\in V(G)}\kappa(v)},
+\]
+and put $c_s=0$ outside the range of possible color sums. A polynomial
+with nonnegative coefficients is \emph{unimodal} if its coefficient
+sequence first weakly increases and then weakly decreases. Initial and
+terminal zero coefficients are allowed. We regard the zero polynomial
+as unimodal.
+
+\begin{proposition}\label{prop:color-reversal}
+For every $G$ and $k\geq1$,
+\[
+X_G(k;q)=q^{n(k+1)}X_G(k;q^{-1}).
+\]
+Consequently, $c_s=c_{n(k+1)-s}$, and unimodality is equivalent to
+\begin{equation}\label{eq:unimodal-differences}
+c_s-c_{s-1}\geq0\qquad
+\left(s\leq\left\lfloor\frac{n(k+1)}2\right\rfloor\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Color reversal, $\kappa(v)\mapsto k+1-\kappa(v)$, is an involution
+on the proper colorings and changes a color sum $s$ into $n(k+1)-s$.
+The coefficient statement follows, and symmetry reduces unimodality
+to weak increase up to the center.
+\end{proof}
+
+Conjectures~\ref{con:tree-unimodality} and
+\ref{con:graph-unimodality} assert these inequalities at $k=n$ for
+trees and simple graphs, respectively. The next example explains
+why the number of available colors cannot be left unrestricted.
+
+\begin{example}\label{ex:claw-five}
+For the claw $T=K_{1,3}$, conditioning on the color of its center gives
+\[
+X_T(k;q)=\sum_{a=1}^k q^a
+\left(\sum_{\substack{1\leq b\leq k\\b\neq a}}q^b\right)^3.
+\]
+At $k=5$, the coefficients of $q^{11},q^{12},q^{13}$ are
+$50,48,50$, respectively. Thus $X_T(5;q)$ is not unimodal, although
+$5>|V(T)|$. In particular, replacing $k=n$ in either conjecture by
+``every $k\geq n$'' would give a false statement.
+\end{example}
+
+\subsection{Schur-positive graphs}
+
+Schur positivity gives a classical sufficient condition for unimodality.
+
+\begin{corollary}[Classical Schur-positive case]\label{thm:schur-unimodality}
+Suppose $X_G$ is Schur-positive, that is,
+\[
+X_G=\sum_{\lambda\vdash n}a_\lambda s_\lambda,
+\qquad a_\lambda\geq0.
+\]
+Then $X_G(k;q)$ is symmetric and unimodal for every $k\geq1$.
+In particular, $G$ satisfies Conjecture~\ref{con:graph-unimodality}.
+\end{corollary}
+\begin{proof}
+The finite principal specialization $s_\lambda(q,q^2,\ldots,q^k)$
+is symmetric and unimodal by \cite[Theorem~3.1]{Stanley1985}; see also
+\cite{GoodmanOHaraStanton1992}. If $\lambda$ has more than $k$ parts,
+this specialization is zero. Every nonzero summand has the same center
+$n(k+1)/2$: symmetry and homogeneity of $s_\lambda$ give
+\[
+s_\lambda(q,q^2,\ldots,q^k)
+=q^{n(k+1)}s_\lambda(q^{-1},q^{-2},\ldots,q^{-k}).
+\]
+The first differences of each summand are therefore nonnegative below
+this common center. Taking their nonnegative linear combination proves
+\eqref{eq:unimodal-differences}.
+\end{proof}
+
+For example, Gasharov's theorem \cite{Gasharov1996} implies this
+conclusion for incomparability graphs of $(3+1)$-free posets.
+It also holds for all $e$-positive graphs, since each $e_\lambda$ is
+Schur-positive. Thus paths and disjoint unions of paths provide a
+family of examples. One way to see the needed positivity for paths is
+the classical identity \cite[Proposition~5.3]{Stanley1995}
+\begin{equation}\label{eq:path-e-positive}
+\sum_{m\geq0}X_{P_m}z^m
+=\frac{E(z)}{E(z)-zE'(z)}
+=\frac{\sum_{j\geq0}e_jz^j}
+{1-\sum_{j\geq2}(j-1)e_jz^j},
+\qquad E(z)=\sum_{j\geq0}e_jz^j.
+\end{equation}
+Here $P_0$ is the empty graph and $X_{P_0}=1$. Products handle
+disjoint unions.
+
+\subsection{Eventual unimodality}
+
+We prove a uniform eventual form of the unimodality conjectures.
+The graph remains fixed while the number of colors increases. In fact,
+the threshold can be chosen to depend only on the number of vertices.
+
+\begin{theorem}\label{thm:eventual-unimodality}
+For every $n\geq1$, there is an integer $k_0(n)$ such that
+$X_G(k;q)$ is unimodal for every graph $G$ on $n$ vertices and every
+$k\geq k_0(n)$.
+\end{theorem}
+
+The proof uses the known Gaussian expansion of chromatic principal
+specializations, together with a concavity estimate for Gaussian
+coefficients near their center. The expansion and its coefficient symmetries are
+due to Beck, Braun, and Cornejo
+\cite[Corollaries~4.2 and~6.3]{BeckBraunCornejo2025}; the eventual
+conclusion requires the additional estimates below.
+
+Put
+\[
+Q_{n,M}(q)=\begin{bmatrix}M+n\\n\end{bmatrix}_q
+=\prod_{j=1}^n\frac{1-q^{M+j}}{1-q^j}\quad(M\geq0),
+\qquad Q_{n,M}(q)=0\quad(M<0).
+\]
+For $M\geq0$, its coefficients are symmetric and unimodal, and its
+degree is $nM$. This follows from the same classical Schur theorem,
+since $Q_{n,M}(q)=s_{(n)}(1,q,\ldots,q^M)$.
+
+\begin{lemma}[Gaussian expansion and centers]\label{lem:gaussian-centers}
+There are polynomials $A_i(q)\in\mathbb Z_{\geq0}[q]$, independent
+of $k$, such that
+\begin{equation}\label{eq:gaussian-expansion}
+X_G(k;q)=\sum_{i=1}^n A_i(q)Q_{n,k-i}(q),
+\qquad A_i(q)=q^{n(i+1)}A_i(q^{-1}).
+\end{equation}
+Every exponent $a$ appearing in $A_i$ satisfies
+\begin{equation}\label{eq:gaussian-shifts}
+n+\frac{i(i-1)}2\leq a\leq n+\frac{(i-1)(2n-i)}2.
+\end{equation}
+In particular, each nonzero grouped summand in
+\eqref{eq:gaussian-expansion} is symmetric about $n(k+1)/2$.
+\end{lemma}
+\begin{proof}
+Here is a $P$-partition proof, included to fix the shifts in our
+color convention. For $S\subseteq[n-1]$, write
+\[
+F_{n,S}(x_1,x_2,\ldots)
+=\sum_{\substack{1\leq j_1\leq\cdots\leq j_n\\
+r\in S\Rightarrow j_r<j_{r+1}}}x_{j_1}\cdots x_{j_n}
+\]
+\[
+=\sum_{\substack{1\leq j_1\leq\cdots\leq j_n\\
+r\in S\Rightarrow j_r+1\leq j_{r+1}}}x_{j_1}\cdots x_{j_n}
+\]
+\[
+F_{n,S}(q,q^2,\ldots,q^k)= \sum_{\substack{1\leq j_1\leq\cdots\leq j_n\leq k\\
+r\in S\Rightarrow j_r+1\leq j_{r+1}}}q^{j_1}\cdots q^{j_n}
+=q^{n+\sum_{r\in S}(n-r)}Q_{n,k-i}(q).
+\]
+The chromatic symmetric function is a nonnegative integer combination
+$X_G=\sum_S b_SF_{n,S}$. Indeed, orient each edge toward the larger
+color and take the transitive-closure poset. Fix a natural
+labeling for each such poset, and sort vertices by increasing color, breaking ties by
+decreasing label. The resulting word is a linear extension; the color
+sequence must be strict at every ascent of its labels. Conversely,
+these conditions make every equal-color block an antichain, so the
+coloring is proper. Summing over orientations and linear extensions
+gives the asserted expansion.
+
+If $i=|S|+1$, subtracting $1+|S\cap[r-1]|$ from the $r$th entry
+in a color sequence gives
+\[
+F_{n,S}(q,q^2,\ldots,q^k)
+=q^{n+\sum_{r\in S}(n-r)}Q_{n,k-i}(q).
+\]
+Group terms with the same $i$ to obtain $A_i$.
+
+We have a bijection between 
+$$\{1\leq j_1\leq \cdots \leq j_n\leq k: j_{r}<j_{r+1} ~\text{when $r\in S$} \}$$
+and 
+$$
+\{1\leq i_1\leq i_2 \leq \cdots \leq i_n \leq k-i+1: i_r=j_r-|\{s\in S:s\leq r-1\}| \}
+$$
+Therefore, 
+\[
+F_{n,S}(q,q^2,\ldots,q^k)= \sum_{\substack{1\leq j_1\leq\cdots\leq j_n\leq k\\
+r\in S\Rightarrow j_r+1\leq j_{r+1}}}q^{j_1}\cdots q^{j_n}
+\]
+\[
+= q^{\sum_{{r\in S}}{|\{s\in S:s\leq r-1\}|}}\sum_{1\leq i_1\leq i_2 \leq \cdots \leq i_n \leq k-i+1}   q^{i_1}\cdots q^{i_n}=q^{n+\sum_{r\in S}(n-r)}Q_{n,k-i}(q).
+\]
+
+The smallest and
+largest sums of $i-1$ distinct elements of $[n-1]$ give
+\eqref{eq:gaussian-shifts}.
+Finally, substitute this expansion into
+Proposition~\ref{prop:color-reversal} and use Gaussian reciprocity.
+For every $k\geq1$ this yields
+\[
+\sum_{i=1}^n
+\bigl(A_i(q)-q^{n(i+1)}A_i(q^{-1})\bigr)Q_{n,k-i}(q)=0.
+\]
+At $k=1$ only $i=1$ can contribute, and $Q_{n,0}=1$.
+Taking $k=2,\ldots,n$ successively proves the claimed reciprocity.
+The centers of the two factors in a grouped summand add to
+$n(k+1)/2$.
+\end{proof}
+
+Set $H_n=\lfloor(n-1)^2/4\rfloor$. An immediate useful consequence is
+\begin{equation}\label{eq:central-strip}
+[q^s](1-q)X_G(k;q)\geq0
+\quad\text{if}\quad s\leq
+\left\lfloor\frac{n(k+1)}2-\frac{H_n}2\right\rfloor.
+\end{equation}
+Indeed, each individual term $q^aQ_{n,k-i}(q)$ is unimodal and its
+center differs from $n(k+1)/2$ by at most
+$(i-1)(n-i)/2\leq H_n/2$. Thus only a bounded number of inequalities
+near the center remain, independently of $k$.
+
+\begin{lemma}[A bounded shift]\label{lem:bounded-shift}
+Let $B(q)=\sum_{r=0}^d b_rq^r$ have nonnegative coefficients and be
+symmetric and unimodal. Fix an
+integer $h\geq0$. If $d\geq2h+2$ and
+\[
+b_{r+1}-2b_r+b_{r-1}\leq0
+\qquad(|r-d/2|\leq h+1),
+\]
+then $(1+q^h)B(q)$ is symmetric and unimodal.
+\end{lemma}
+\begin{proof}
+Put $\delta_r=b_r-b_{r-1}$, extending coefficients by zero.
+The first difference of the product at $s$ is
+$\delta_s+\delta_{s-h}$. Both terms are nonnegative if $s\leq d/2$.
+If $d/2<s\leq(d+h)/2$, symmetry gives
+$\delta_s=-\delta_{d+1-s}$. The indices $s-h<d+1-s$ are in the
+central range where the hypothesis makes $\delta_r$ nonincreasing.
+Hence $\delta_{s-h}\geq\delta_{d+1-s}$. This proves increase up to
+the product's center; symmetry gives the rest.
+\end{proof}
+
+\begin{lemma}[Central concavity of Gaussian coefficients]
+\label{lem:gaussian-concavity}
+Fix $n\geq5$ and $K>0$, and put $b_{n,M}(r)=[q^r]Q_{n,M}(q)$.
+Uniformly for integer $r$ with $|r-nM/2|\leq K$, as $M\to\infty$,
+\begin{equation}\label{eq:central-curvature}
+b_{n,M}(r+1)-2b_{n,M}(r)+b_{n,M}(r-1)
+=\frac{\varphi_n''(n/2)}{n!}M^{n-3}+O_{n,K}(M^{n-4}),
+\end{equation}
+where $\varphi_n$ is the density of the sum of $n$ independent
+uniform random variables on $[0,1]$. Moreover, $\varphi_n''(n/2)<0$.
+\end{lemma}
+\begin{proof}
+Consider the generating function for partitions with parts at most $n$, $p_n(u)=[q^u]\prod_{j=1}^n(1-q^j)^{-1}$ for $u\geq0$,
+and set $p_n(u)=0$ for $u<0$. By \cite[Section 1]{S1882}, we have the leading term of $p_n(u)$ is 
+$$\frac{u^{n-1}}{n!(n-1)!}.$$ Therefore, 
+For the leading monomial $c u^{n-1}$,  the binomial theorem gives
+\[
+(u+1)^{n-1}+(u-1)^{n-1}-2u^{n-1}
+=2\binom{n-1}{2}u^{n-3}+O(u^{n-5}).
+\]
+The odd powers cancel, and $2\binom{n-1}{2}=(n-1)(n-2)$. Thus, with
+$c=1/[n!(n-1)!]$, the leading term is
+\[
+\frac{(n-1)(n-2)}{n!(n-1)!}u^{n-3}
+=\frac{u^{n-3}}{n!(n-3)!},
+\]
+since $(n-1)!=(n-1)(n-2)(n-3)!$.
+
+This calculation applies to the first-wave polynomial. The other Sylvester waves are handled separately by their degree bounds; an $O(u^{n-2})$ error estimate alone cannot in general be second-differenced this way.
+\\
+
+
+Partial fractions at $q=1$ give a
+polynomial in $u$ of degree $n-1$ with leading coefficient
+$1/(n!(n-1)!)$. Every other pole is a root of unity of order at least
+two, and has multiplicity at most $\lfloor n/2\rfloor$.
+Its contribution is therefore $O(u^{\lfloor n/2\rfloor-1})$,
+also after taking second differences. Since $n\geq5$,
+\[
+p_n(u+1)-2p_n(u)+p_n(u-1)
+=\frac{u^{n-3}}{n!(n-3)!}+O_n(u^{n-4})
+\qquad(u\to\infty).
+\]
+
+Expanding the numerator of $Q_{n,M}$ gives
+\[
+b_{n,M}(r)=\sum_{J\subseteq[n]}(-1)^{|J|}
+p_n\left(r-|J|M-\sum_{j\in J}j\right).
+\]
+For $r=nM/2+O(K)$, terms with $|J|<n/2$ have argument
+$(n/2-|J|)M+O_{n,K}(1)$, whereas terms with $|J|>n/2$ eventually
+vanish. If $n$ is even, terms with $|J|=n/2$ contribute only $O(1)$.
+Taking second differences and grouping by $|J|$ proves
+\eqref{eq:central-curvature}, because
+\[
+\varphi_n(x)=\frac1{(n-1)!}
+\sum_{j=0}^n(-1)^j\binom nj(x-j)_+^{n-1},
+\qquad (x)_+=\max(x,0).
+\]
+For the sign, let $g_m(x)=\varphi_m(x+m/2)$ be the centered density.
+The triangular density $g_2$ is strictly decreasing on the positive
+interior of its support. Convolution with the uniform density on
+$[-1/2,1/2]$ gives
+\[
+g_m'(x)=g_{m-1}(x+1/2)-g_{m-1}(x-1/2).
+\]
+Symmetry and induction imply the same strict decrease for every
+$m\geq2$. Differentiating the convolution twice at zero gives
+\[
+\varphi_n''(n/2)=g_n''(0)
+=2\bigl(g_{n-2}(1)-g_{n-2}(0)\bigr)<0.
+\]
+The required derivatives exist when $n\geq5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eventual-unimodality}]
+First suppose $n\geq5$. By Lemma~\ref{lem:gaussian-centers},
+each $A_i$ is a nonnegative sum of a possible central monomial and
+reflected pairs $a q^u(1+q^h)$, where $a>0$ and
+$0\leq h\leq(i-1)(n-i)\leq H_n$.
+Lemma~\ref{lem:gaussian-concavity}, with $K=H_n+2$, gives central
+concavity of $Q_{n,M}$ throughout the needed range for all sufficiently
+large $M$, with a bound depending only on $n$.
+Increase this bound so that $nM\geq2H_n+2$.
+Lemma~\ref{lem:bounded-shift} then makes every reflected-pair
+contribution unimodal. Central-monomial contributions are already
+unimodal, and all these terms have the same center $n(k+1)/2$.
+Taking $k\geq n+M_0(n)$ and summing proves the assertion.
+
+For completeness, we handle the smaller orders. Every graph on at
+most three vertices is a disjoint union of paths and cliques and is
+Schur-positive. Among connected graphs on four vertices the only
+exception to Schur positivity is the claw. To check the needed positive
+cases directly, $P_4$ is covered by \eqref{eq:path-e-positive}; the
+four-cycle, triangle with a pendant vertex, diamond, and $K_4$ each
+admit a partition into two cliques. Such a graph is the incomparability
+graph of a poset of height at most two: order the cross-part nonedges
+from the first part to the second. This poset is $(3+1)$-free, so
+Gasharov's theorem applies. Disconnected cases follow by products.
+
+For the claw, put $p_j=q^j+q^{2j}+\cdots+q^{kj}$. The center-color
+formula in Example~\ref{ex:claw-five} expands to
+\[
+X_{K_{1,3}}(k;q)=p_1^4-3p_1^2p_2+3p_1p_3-p_4.
+\]
+Since $H_4=2$, \eqref{eq:central-strip} leaves only the difference
+at the center $2k+2$. Set $\Delta(H)=[q^{2k+2}](1-q)H$. For $k\geq2$,
+direct coefficient extraction gives
+\[
+\begin{aligned}
+\Delta(p_1^4)&=\binom{2k}{2}-4\binom{k}{2}=k,\\
+\Delta(p_1^2p_2)&=\boldsymbol{1}_{k\text{ odd}},\qquad
+\Delta(p_4)=\boldsymbol{1}_{k\text{ odd}},\\
+\Delta(p_1p_3)&=\boldsymbol{1}_{3\mid 2k+1}
+-\boldsymbol{1}_{3\mid k+1}.
+\end{aligned}
+\]
+The second identity follows by summing the first differences of the
+triangular coefficient sequence of $p_1^2$ at indices $2k+2-2j$;
+the last follows from $(1-q)p_1p_3=(q-q^{k+1})p_3$.
+Consequently,
+\[
+\Delta(X_{K_{1,3}}(k;q))=k+\eta_{k\bmod6},
+\qquad(\eta_0,\ldots,\eta_5)=(0,-1,-3,-4,3,-7).
+\]
+This is nonnegative for every $k\geq6$. We may therefore take
+$k_0(n)=1$ for $n\leq3$ and $k_0(4)=6$.
+\end{proof}
+
+The proof does not give $k_0(n)\leq n$, and therefore does not resolve
+either diagonal conjecture. Example~\ref{ex:claw-five} explains why
+such a threshold cannot hold for all $n$.
+
+\subsection{Failure of log-concavity}
+
+Unimodality must be distinguished from log-concavity, which would require
+$c_s^2\geq c_{s-1}c_{s+1}$ for every $s$. Even for trees, this stronger
+property fails at $k=n$ and need not become true as $k$ increases.
+
+\begin{example}\label{ex:path-log-concavity}
+For the three-vertex path,
+\[
+X_{P_3}(3;q)=q^4+2q^5+6q^6+2q^7+q^8.
+\]
+This is unimodal but not log-concave, since $2^2<1\cdot6$.
+For every $k\geq4$, the coefficients of $q^4,q^5,q^6$ are
+$1,2,7$, respectively, so log-concavity still fails. To see stability,
+a coloring of total at most $6$ cannot use a color greater than $4$.
+At sum $6$, allowing the fourth color adds exactly the coloring with
+center color $4$ and both leaf colors $1$ to the six colorings available
+with three colors.
+\end{example}
+
+Thus Theorem~\ref{thm:eventual-unimodality} cannot be replaced by an
+eventual log-concavity theorem for all trees. The Schur-positive result
+and the eventual result give distinct forms of evidence for Conjecture~\ref{con:tree-unimodality}, while the
+general case $k=n$ remains open in this work.
+
+
+
+\section{Computational verification for trees}
+\label{sec:computations}
+
+We test the unimodality and tree-distinguishing conjectures for
+$X_T(n;q)$ by exhaustive computation for all non-isomorphic trees
+with at most 26 vertices. Using a rooted-tree recurrence,
+we compute the coefficients exactly. We also ask whether a single
+numerical statistic of the coefficient list---its variance---is
+sufficient to distinguish trees of a fixed order. Throughout the
+tested range, every polynomial is unimodal, and no two
+non-isomorphic trees of the same order have the same coefficient
+variance. These findings verify both conjectures in this range
+and motivate a strengthening of the Loehr--Warrington conjecture
+in which the coefficient variance alone determines the tree
+among trees of the same order.
+
+\subsection{Exact coefficient computation}
+
+For the coefficient computation, we first remove the common
+factor $q^n$ arising from the use of colors $1,\ldots,n$,
+and write
+\begin{equation}
+\label{eq:comp-color-shift}
+F_T(q)=X_T(1,q,\ldots,q^{n-1})=q^{-n}X_T(n;q).
+\end{equation}
+Thus $F_T(q)$ enumerates proper colorings of $T$ with colors
+$0,\ldots,n-1$ by their color sum. The shift preserves unimodality. The omitted zeros are accounted for in the variance calculation.
+
+We compute $F_T(q)$ recursively, working from the leaves towards
+a chosen root $r$. For each vertex $v$, let $T_v$ be the subtree
+consisting of $v$ and its descendants, and let $\operatorname{ch}(v)$
+be the set of children of $v$. To combine colorings of the
+child subtrees, we keep track of the colors at their roots:
+each must differ from the color assigned to $v$.
+For $0\leq a<n$, let $P_{v,a}(q)$ count the proper colorings
+of $T_v$ with $v$ assigned color $a$, according to their
+color sums:
+\[
+P_{v,a}(q)=
+\sum_{\substack{\phi:V(T_v)\to\{0,\ldots,n-1\}\\
+                 \phi\text{ proper},\ \phi(v)=a}}
+q^{\sum_{x\in V(T_v)}\phi(x)}.
+\]
+We also set $P_v(q)=\sum_{a=0}^{n-1}P_{v,a}(q)$.
+
+Every subtree uses the same colors $0,\ldots,n-1$. The rooted-tree
+recurrence of Heil and Ji~\cite[Lemma~3.2]{HeilJi2019}
+specializes to
+\begin{equation}
+\label{eq:comp-rooted-recurrence}
+P_{v,a}(q)=q^a
+\prod_{u\in\operatorname{ch}(v)}\bigl(P_u(q)-P_{u,a}(q)\bigr).
+\end{equation}
+Indeed, after fixing color $a$ at $v$, the polynomial
+$P_u(q)-P_{u,a}(q)$ counts the proper colorings of $T_u$
+in which $u$ has a color different from $a$. The colorings
+of different child subtrees can be chosen independently,
+and their color sums add. The factor $q^a$ accounts for
+the color assigned to $v$. The empty product is $1$,
+giving $P_{v,a}(q)=q^a$ at a leaf.
+At the root, $P_r(q)=F_T(q)$.
+
+We use Kronecker substitution to recover the entire coefficient
+list from a single integer $F_T(B)$. This requires choosing
+$B$ larger than every coefficient of $F_T$. The total number
+of proper colorings provides the bound we need. Since $n=|V(T)|$, the number of proper colorings of $T$ with
+colors $0,\ldots,n-1$ is $F_T(1)=n(n-1)^{n-1}$ for $n\geq2$.
+When $n=1$, $T$ is the one-vertex tree and $F_T(1)=1$.
+Set $b=\lfloor\log_2 F_T(1)\rfloor+2$ and $B=2^b$. The coefficients of $F_T$ are nonnegative integers whose sum is
+$F_T(1)<B$, so each coefficient is smaller than $B$. Write
+$F_T(q)=\sum_{j=0}^{m}f_jq^j$, where $m=\deg F_T$. Then the integer $F_T(B)=\sum_{j=0}^{m}f_jB^j$
+encodes the coefficients as base-$B$ digits.
+
+Combining the rooted-tree recurrence with this encoding gives
+the following procedure for computing the coefficient list
+of $F_T(q)$.
+
+\begin{enumerate}
+\item Compute $b$ and $B$ as above, and precompute
+      $1,B,\ldots,B^{n-1}$ by successive multiplication.
+      Order the vertices so that every child precedes its parent.
+
+\item Process the vertices in this order. At each vertex $v$,
+      compute $P_{v,a}(B)$ for $0\leq a<n$ using
+      \eqref{eq:comp-rooted-recurrence} with $q=B$.
+      Then compute $P_v(B)=\sum_{a=0}^{n-1}P_{v,a}(B)$ once
+      and store it for use at the parent.
+
+\item Starting with $P_r(B)$, repeatedly divide the current
+      integer by $B$, record the remainder, and continue with the quotient until it is zero. Keep the remainders in
+      the order obtained, including any zeros, and return the
+      resulting list.
+\end{enumerate}
+
+\begin{proposition}
+\label{prop:comp-exactness}
+The procedure above returns the exact coefficient list of
+$F_T(q)$ for every nonempty tree $T$.
+\end{proposition}
+
+\begin{proof}
+We first verify the computed values by induction on the order
+in which the vertices are processed. At a leaf $v$, the empty
+product in~\eqref{eq:comp-rooted-recurrence} gives
+$P_{v,a}(B)=B^a$. At an internal vertex, the values for all
+children have already been computed correctly. Applying the
+recurrence with $q=B$ therefore gives the correct values
+$P_{v,a}(B)$, and summing them gives $P_v(B)$.
+In particular, the value obtained at the root is
+$P_r(B)=F_T(B)=\sum_{j=0}^{m}f_jB^j$.
+
+Since $0\leq f_j<B$, the base-$B$ digits of $F_T(B)$ are
+precisely $f_0,\ldots,f_m$, in increasing exponent order.
+The successive divisions recover these digits as remainders.
+The procedure terminates because the tree is finite and each
+division of a positive integer by $B>1$ produces a smaller
+quotient.
+\end{proof}
+
+Rooting and ordering the tree take $O(n)$ time, and precomputing
+the powers of $B$ takes $O(n)$ multiplications. For each edge,
+the recurrence requires one subtraction and one multiplication
+for each of the $n$ colors. Computing $P_v(B)$ requires
+$n-1$ additions at each vertex. Since $m\leq n(n-1)$,
+recovering the coefficients takes at most $n(n-1)+1$
+divisions with remainder. Thus the procedure uses $O(n^2)$
+arithmetic operations on integers.
+
+For $n\geq2$, we have $b=O(n\log n)$. The intermediate
+polynomials in the recurrence count families of proper
+colorings of trees on at most $n$ vertices, using the same
+$n$ colors. Their coefficients are therefore at most
+$n(n-1)^{n-1}<B$, and their degrees are at most $n(n-1)$.
+Consequently, their values at $B$ have
+$O(n^2b)=O(n^3\log n)$ binary digits. The quotients and
+remainders used to recover the coefficients satisfy the
+same bound.
+
+
+\subsection{Enumeration and verification}
+
+Having obtained the coefficients, we use them to test
+unimodality and compare coefficient variances among trees
+of the same order.
+
+We enumerate unrooted trees using the algorithm of Wright,
+Richmond, Odlyzko, and McKay~\cite{WrightEtAl1986}, which generates
+one representative of each isomorphism class. The unimodality
+program uses the NetworkX implementation
+\texttt{nonisomorphic\_trees}~\cite{NetworkXTreeGenerator}.
+The coefficient variance program uses an adaptation of the same generator
+that converts its level sequences directly to parent arrays.
+Trees are processed as they are generated, and the work is
+partitioned among parallel worker processes.
+
+For each $n$, we check that the enumeration is complete by
+comparing the number of processed trees with the number of
+unlabeled trees of order $n$, recorded in
+OEIS~A000055~\cite{OEISA000055}. Thus each isomorphism class of trees on $n$ vertices is represented exactly once in our computations.
+
+
+\paragraph{Unimodality.}
+The program \href{https://github.com/MhRezaRahmani/chromatic-principal-specializations/blob/main/Codes/check_unimodal.py}
+{\texttt{check\_unimodal.py}} scans the exact coefficients
+of $F_T(q)$ in increasing exponent order. It reports a failure
+if a strict increase occurs after the first strict decrease;
+equal consecutive coefficients are allowed throughout.
+This tests weak unimodality, which is preserved by the shift
+in~\eqref{eq:comp-color-shift}.
+
+\paragraph{Coefficient variance.}
+We also test whether the variance of the coefficient list
+alone distinguishes trees of the same order. Distinct
+coefficient variances certify distinct specialization
+polynomials.
+
+Write $X_T(n;q)=\sum_{s=0}^{d}c_sq^s$, where
+$d=\deg X_T(n;q)$. Let $V_{\mathrm{coef}}(T)$ denote the
+variance of the coefficient list $(c_0,\ldots,c_d)$. Then
+\begin{equation}
+\label{eq:coefficient-variance-exact}
+V_{\mathrm{coef}}(T)
+=\frac{(d+1)\sum_{s=0}^{d}c_s^2-
+        \left(\sum_{s=0}^{d}c_s\right)^2}{(d+1)^2}.
+\end{equation}
+The list includes all coefficients from exponent $0$ through
+$d$, including the zeros introduced by the shift
+in~\eqref{eq:comp-color-shift}. This coefficient variance should not be confused with the variance of the random
+color sum $S_T$ studied earlier.
+
+
+The program \href{https://github.com/MhRezaRahmani/chromatic-principal-specializations/blob/main/Codes/check_variance_collisions_direct.py}
+{\texttt{check\_variance\_collisions\_direct.py}}
+computes $V_{\mathrm{coef}}(T)$ from the coefficients of
+$F_T(q)$, accounting for the $n$ additional zero coefficients
+introduced by the shift in~\eqref{eq:comp-color-shift}.
+For each fixed $n$, it compares the variances exactly
+and records any value shared by different trees.
+
+
+The programs and computational results supporting this section
+are available in the accompanying repository~\cite{TreeComputations}.
+
+\subsection{Results}
+
+
+The computations confirmed that $X_T(n;q)$ is unimodal for every
+tree $T$ with up to $25$ vertices, verifying
+Conjecture~\ref{con:tree-unimodality} through order 25.
+For each $n\leq26$, distinct isomorphism classes
+of trees on $n$ vertices gave distinct polynomials $X_T(n;q)$,
+as predicted by Conjecture~\ref{con:LW}.
+For $n\leq24$, even the variances of their coefficient
+lists were pairwise distinct. This motivates the following
+conjecture.
+
+\begin{conjecture}
+\label{con:coefficient-variance}
+For trees $T$ and $T'$ on $n$ vertices,
+\[
+V_{\mathrm{coef}}(T)=V_{\mathrm{coef}}(T')
+\quad\Longleftrightarrow\quad T\cong T'.
+\]
+\end{conjecture}
+
+For trees on $n$ vertices, Loehr and Warrington conjectured
+that $X_T(n;q)$ determines the tree up to isomorphism
+(Conjecture~\ref{con:LW}). Our conjecture asserts that the
+variance of its coefficient list alone suffices.
+
+
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Exhaustive checks on non-isomorphic trees starting at
+$n=4$. The polynomials $X_T(n;q)$ were unimodal up to $n=25$.
+Among trees of the same order, the polynomials were distinct up to
+$n=26$ and the coefficient variances up to $n=24$.
+A dash denotes an unperformed check.}
+\label{tab:computations}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabular}{r r c c c}
+\hline
+$n$
+& \shortstack{Non-isomorphic\\trees}
+& Unimodal
+& \shortstack{$X_T(n;q)$\\collisions}
+& \shortstack{$V_{\mathrm{coef}}$\\collisions} \\
+\hline
+ 4 &          2 & Yes & 0 & 0 \\
+ 5 &          3 & Yes & 0 & 0 \\
+ 6 &          6 & Yes & 0 & 0 \\
+ 7 &         11 & Yes & 0 & 0 \\
+ 8 &         23 & Yes & 0 & 0 \\
+ 9 &         47 & Yes & 0 & 0 \\
+10 &        106 & Yes & 0 & 0 \\
+11 &        235 & Yes & 0 & 0 \\
+12 &        551 & Yes & 0 & 0 \\
+13 &      1,301 & Yes & 0 & 0 \\
+14 &      3,159 & Yes & 0 & 0 \\
+15 &      7,741 & Yes & 0 & 0 \\
+16 &     19,320 & Yes & 0 & 0 \\
+17 &     48,629 & Yes & 0 & 0 \\
+18 &    123,867 & Yes & 0 & 0 \\
+19 &    317,955 & Yes & 0 & 0 \\
+20 &    823,065 & Yes & 0 & 0 \\
+21 &  2,144,505 & Yes & 0 & 0 \\
+22 &  5,623,756 & Yes & 0 & 0 \\
+23 & 14,828,074 & Yes & 0 & 0 \\
+24 & 39,299,897 & Yes & 0 & 0 \\
+25 & 104,636,890 & Yes & 0 & - \\
+26 & 279,793,450 & -   & 0 & - \\
+\hline
+\end{tabular}
+\end{table}
+
+
+
+\FloatBarrier
+
+It is interesting to note that a single coefficient of $F_T(q)$ can
+suffice to distinguish all non-isomorphic trees of a given order.
+
+Table~\ref{tab:single-coefficient} lists the number of non-isomorphic
+trees and the percentage of distinguishing coefficient positions for
+each order. For trees with more than five vertices, this percentage
+generally increases with the number of vertices.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Percentage of distinguishing coefficient positions for trees
+of order $n$. A position $i$ is distinguishing if the coefficient
+$f_i$ takes pairwise distinct values across all non-isomorphic
+$n$-vertex trees.}
+\label{tab:single-coefficient}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{r r c r}
+\hline
+$n$
+& \shortstack{Non-isomorphic\\trees}
+& \shortstack{Distinguishing\\positions / total}
+& \shortstack{Distinguishing\\positions (\%)} \\
+\hline
+ 4 &       2 & $11/13$   & 84.62 \\
+ 5 &       3 & $9/21$    & 42.86 \\
+ 6 &       6 & $19/31$   & 61.29 \\
+ 7 &      11 & $27/43$   & 62.79 \\
+ 8 &      23 & $37/57$   & 64.91 \\
+ 9 &      47 & $47/73$   & 64.38 \\
+10 &     106 & $69/91$   & 75.82 \\
+11 &     235 & $81/111$  & 72.97 \\
+12 &     551 & $101/133$ & 75.94 \\
+13 &   1,301 & $121/157$ & 77.07 \\
+14 &   3,159 & $135/183$ & 73.77 \\
+15 &   7,741 & $165/211$ & 78.20 \\
+16 &  19,320 & $189/241$ & 78.42 \\
+17 &  48,629 & $219/273$ & 80.22 \\
+18 & 123,867 & $245/307$ & 79.80 \\
+19 & 317,955 & $281/343$ & 81.92 \\
+20 & 823,065 & $315/381$ & 82.68 \\
+\hline
+\end{tabular}
+\end{table}
+
+% Insert the authors' computation, tables, and discussion here.
+% No new 26-vertex enumeration or computational result is supplied
+% in this revision.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{BajoBeckVindasMelendez}
+Esme Bajo, Matthias Beck, and Andr\'es R. Vindas-Mel\'endez,
+$q$-Chromatic polynomials,
+arXiv:2403.19573v3 (2026).
+\url{https://arxiv.org/abs/2403.19573v3}.
+
+\bibitem{BeckBraunCornejo2025}
+Matthias Beck, Benjamin Braun, and Alvaro Cornejo,
+Generating functions of $q$-chromatic polynomials,
+arXiv:2509.22946v1 (2025).
+\url{https://arxiv.org/abs/2509.22946v1}.
+
+\bibitem{BinghamEtAl2026}
+Aram Bingham, Kyle Celano, Patricia Commins, Rosa Orellana,
+Jianping Pan, and Mary Claire Simone,
+Principal specializations of the $t$-chromatic symmetric function,
+arXiv:2610.31785v1 (2026).
+\url{https://arxiv.org/abs/2610.31785v1}.
+
+\bibitem{Gasharov1996}
+Vesselin Gasharov,
+Incomparability graphs of $(3+1)$-free posets are $s$-positive,
+\emph{Discrete Mathematics} \textbf{157} (1996), 193--197.
+\url{https://doi.org/10.1016/S0012-365X(96)83014-7}.
+
+\bibitem{GoodmanOHaraStanton1992}
+Frederick M. Goodman, Kathleen M. O'Hara, and Dennis Stanton,
+A unimodality identity for a Schur function,
+\emph{Journal of Combinatorial Theory, Series A} \textbf{60} (1992), 143--146.
+\url{https://doi.org/10.1016/0097-3165(92)90045-V}.
+
+\bibitem{Hoggar1974}
+S. G. Hoggar,
+Chromatic polynomials and logarithmic concavity,
+\emph{Journal of Combinatorial Theory, Series B} \textbf{16} (1974), 248--254.
+\url{https://doi.org/10.1016/0095-8956(74)90071-9}.
+
+\bibitem{Huh2012}
+June Huh,
+Milnor numbers of projective hypersurfaces and the chromatic polynomial of graphs,
+\emph{Journal of the American Mathematical Society} \textbf{25} (2012), 907--927.
+\url{https://doi.org/10.1090/S0894-0347-2012-00731-0}.
+
+\bibitem{Loebl2007}
+Martin Loebl,
+Chromatic polynomial, $q$-binomial counting and colored Jones function,
+\emph{Advances in Mathematics} \textbf{211} (2007), 546--565.
+\url{https://doi.org/10.1016/j.aim.2006.09.001}.
+
+\bibitem{LoehrWarrington2024}
+Nicholas A. Loehr and Gregory S. Warrington,
+A rooted variant of Stanley's chromatic symmetric function,
+\emph{Discrete Mathematics} \textbf{347} (2024), no.~3, 113805.
+\url{https://doi.org/10.1016/j.disc.2023.113805}.
+
+\bibitem{MartinMorinWagner2008}
+Jeremy L. Martin, Matthew Morin, and Jennifer D. Wagner,
+On distinguishing trees by their chromatic symmetric functions,
+\emph{Journal of Combinatorial Theory, Series A} \textbf{115} (2008), 237--253.
+\url{https://doi.org/10.1016/j.jcta.2007.05.008}.
+
+\bibitem{Read1968}
+Ronald C. Read,
+An introduction to chromatic polynomials,
+\emph{Journal of Combinatorial Theory} \textbf{4} (1968), 52--71.
+\url{https://doi.org/10.1016/S0021-9800(68)80087-0}.
+
+\bibitem{ShareshianWachs2016}
+John Shareshian and Michelle L. Wachs,
+Chromatic quasisymmetric functions,
+\emph{Advances in Mathematics} \textbf{295} (2016), 497--551.
+\url{https://doi.org/10.1016/j.aim.2015.12.018}.
+
+\bibitem{Speed1983}
+T. P. Speed,
+Cumulants and partition lattices,
+\emph{Australian Journal of Statistics} \textbf{25} (1983), no.~2, 378--388.
+\url{https://doi.org/10.1111/j.1467-842X.1983.tb00391.x}.
+
+\bibitem{Stanley1985}
+Richard P. Stanley,
+Unimodality and Lie superalgebras,
+\emph{Studies in Applied Mathematics} \textbf{72} (1985), 263--281.
+\url{https://doi.org/10.1002/sapm1985723263}.
+
+\bibitem{Stanley1995}
+Richard P. Stanley,
+A symmetric function generalization of the chromatic polynomial of a graph,
+\emph{Advances in Mathematics} \textbf{111} (1995), no.~1, 166--194.
+\url{https://doi.org/10.1006/aima.1995.1020}.
+
+\bibitem{S1882}
+J. J. Sylvester,
+On Subinvariants, i.e. Semi-invariants to Binary Quantics of an Unlimited Order. With an Excursus on Rational Fractions and Partitions,
+\emph{Amer. J. Math.} \textbf{5} (1882), 79--136.
+
+% We added the following references for Section 4.
+\bibitem{HeilJi2019}
+S.~Heil and C.~Ji,
+On an algorithm for comparing the chromatic symmetric functions of trees,
+\emph{Australasian Journal of Combinatorics} \textbf{75}(2) (2019), 210--222.
+\url{https://ajc.maths.uq.edu.au/pdf/75/ajc_v75_p210.pdf}.
+
+\bibitem{WrightEtAl1986}
+R.~A.~Wright, B.~Richmond, A.~Odlyzko, and B.~D.~McKay,
+Constant time generation of free trees,
+\emph{SIAM Journal on Computing} \textbf{15}(2) (1986), 540--548.
+\url{https://doi.org/10.1137/0215039}.
+
+\bibitem{NetworkXTreeGenerator}
+NetworkX Developers,
+Non-isomorphic tree generation,
+\emph{NetworkX documentation}.
+\url{https://networkx.org/documentation/stable/reference/generated/networkx.generators.nonisomorphic_trees.nonisomorphic_trees.html}.
+
+\bibitem{OEISA000055}
+OEIS Foundation Inc.,
+Number of trees with $n$ unlabeled nodes,
+\emph{The On-Line Encyclopedia of Integer Sequences}, entry A000055.
+\url{https://oeis.org/A000055}.
+
+\bibitem{TreeComputations}
+\emph{Chromatic principal specializations}.
+Code and computational results for trees.
+GitHub repository, 2026, commit~\texttt{98fe3c2}.
+\url{https://github.com/MhRezaRahmani/chromatic-principal-specializations/tree/98fe3c22df47ccf9524d9c12ad070653c82f957e}.
+
+
+\end{thebibliography}
+
+\end{document}
